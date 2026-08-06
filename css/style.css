@@ -170,6 +170,7 @@ body.light-theme .navbar-glass {
   align-items: center;
   position: relative;
   padding-top: 110px;
+  overflow: hidden;
   background:
     linear-gradient(rgba(3, 11, 22, 0.65), rgba(3, 11, 22, 0.72)),
     url('../img/hero.jpg') center/cover no-repeat;
@@ -186,6 +187,84 @@ body.light-theme .hero-section {
   grid-template-columns: 1.2fr 0.8fr;
   gap: 40px;
   align-items: center;
+}
+
+.hero-visual {
+  position: relative;
+  z-index: 1;
+  will-change: transform;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .hero-copy,
+  .hero-visual {
+    width: 100%;
+  }
+
+  .hero-visual {
+    justify-self: center;
+    margin: 0 auto;
+    max-width: 500px;
+  }
+
+  .profile-card {
+    padding: 24px;
+  }
+
+  .profile-image {
+    height: 320px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-section {
+    padding-top: 80px;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(1.9rem, 10vw, 3rem);
+  }
+
+  .typewriter {
+    font-size: 1.1rem;
+    min-height: 36px;
+  }
+
+  .badge-pill {
+    padding: 8px 14px;
+  }
+
+  .hero-actions {
+    gap: 10px;
+  }
+
+  .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .profile-card {
+    padding: 18px;
+  }
+
+  .profile-image {
+    height: 260px;
+  }
 }
 
 .badge-pill {
@@ -265,9 +344,34 @@ body.light-theme .hero-section {
 }
 
 .profile-card {
-  padding: 20px;
+  padding: 30px;
   border-radius: 24px;
   transform-style: preserve-3d;
+  transition: padding 0.25s ease, border-radius 0.25s ease, transform 0.25s ease;
+}
+
+.profile-card.is-mini {
+  padding: 20px;
+  border-radius: 22px;
+  max-width: 300px;
+}
+
+.profile-card.is-mini .profile-image {
+  height: 220px;
+}
+
+.profile-card.is-mini .profile-info {
+  margin-top: 16px;
+}
+
+.profile-card.is-mini .profile-info h3 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+.profile-card.is-mini .profile-info p {
+  font-size: 0.95rem;
+  margin-bottom: 6px;
 }
 
 .profile-image-wrap {

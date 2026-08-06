@@ -3,6 +3,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const progressBar = document.getElementById('scroll-progress');
   const toggleTheme = document.getElementById('theme-toggle');
   const scrollTopBtn = document.getElementById('scroll-top');
+  const heroSection = document.querySelector('.hero-section');
+  const heroVisual = document.querySelector('.hero-visual');
+  const profileCard = document.querySelector('.profile-card');
   const typewriterEl = document.getElementById('typewriter');
   const counters = document.querySelectorAll('.counter');
   const particles = document.getElementById('particles');
@@ -17,6 +20,37 @@ document.addEventListener('DOMContentLoaded', () => {
     const percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
     progressBar.style.width = `${percent}%`;
     scrollTopBtn.classList.toggle('show', scrollTop > 400);
+
+    if (heroSection && heroVisual) {
+      const start = heroSection.offsetTop;
+      const end = start + heroSection.offsetHeight;
+      const rawProgress = (scrollTop - start) / Math.max(end - start, 1);
+      const progress = Math.min(Math.max(rawProgress, 0), 1);
+      const isMobile = window.innerWidth <= 768;
+      const easedProgress = 1 - Math.pow(1 - progress, 2);
+      const mobileFactor = isMobile ? 0.45 : 1;
+      const moveX = easedProgress * 28 * mobileFactor;
+      const moveY = -easedProgress * 50 * mobileFactor;
+      const scale = 1 - easedProgress * (isMobile ? 0.04 : 0.06);
+      heroVisual.style.position = isMobile ? 'relative' : progress > 0.08 ? 'fixed' : 'relative';
+      if (isMobile) {
+        heroVisual.style.top = '';
+        heroVisual.style.right = '';
+        heroVisual.style.left = '';
+      } else {
+        heroVisual.style.top = progress > 0.08 ? '150px' : '';
+        heroVisual.style.right = progress > 0.08 ? '24px' : '';
+        heroVisual.style.left = progress > 0.08 ? 'auto' : '';
+      }
+      heroVisual.style.zIndex = '10';
+      heroVisual.style.opacity = '1';
+      heroVisual.style.transform = `translate3d(${moveX}px, ${moveY}px, 0) scale(${scale})`;
+    }
+
+    if (profileCard && heroSection) {
+      const progress = Math.min(Math.max((window.scrollY - heroSection.offsetTop) / Math.max(heroSection.offsetHeight, 1), 0), 1);
+      profileCard.classList.toggle('is-mini', progress > 0.25);
+    }
   }
 
   window.addEventListener('scroll', updateScrollProgress);
